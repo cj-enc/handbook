@@ -33,7 +33,15 @@ a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) calc(70px + env(safe-area-inset-bottom))}
 .hero{background:var(--steel);color:#fff;margin:-18px calc(-1*max(4vw,14px)) 22px;padding:20px max(4vw,14px) 24px}
-.hero .tag{display:inline-block;border:1px solid #ffffff55;font-size:12px;padding:1px 8px;border-radius:4px;color:#c7cfd5}
+.hero .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero .co{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fff}
+.hero .co img{height:26px;width:auto;flex:none}
+.hero .tag{flex:none;border:1px solid #ffffff66;font-size:12px;padding:2px 9px;border-radius:4px;color:#e2e6e9}
+.hero .kw{display:block;font-size:14px;font-weight:700;color:#fff;margin:18px 0 8px}
+.toc .chh{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font-size:18px;font-weight:900}
+.toc .chh .no{width:34px;height:34px;border-radius:8px;background:var(--steel);color:#fff;text-align:center;line-height:34px;font-size:17px;flex:none}
+.legal{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;color:var(--sub);font-size:12px;line-height:1.75}
+.legal b{color:var(--ink)}
 .hero h2{font-size:clamp(30px,6.5vw,46px);line-height:1.08;margin:8px 0 4px;font-weight:900;letter-spacing:-.5px}
 .hero h2 em{font-style:normal;color:#ff5a61}
 .hero p{margin:0 0 16px;color:#c7cfd5;font-size:14px}
@@ -42,7 +50,7 @@ main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) calc(70px + env(sa
 .search span{color:#8a959c;margin-right:8px;font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chips button{border:1px solid #ffffff45;background:transparent;color:#fff;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer}
-.quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
 .quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border:1px solid var(--line);border-radius:12px;font-size:13px;text-align:center;padding:6px;background:var(--card)}
 .quick a b{font-size:18px;line-height:1}
 .quick a.hot{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -93,7 +101,7 @@ footer{color:var(--sub);font-size:12px;margin-top:30px;line-height:1.7}
 @media(max-width:600px){.grid{grid-template-columns:1fr}table{font-size:13px}.quick a{font-size:12px}}
 @media(prefers-reduced-motion:no-preference){#view{animation:in .16s ease-out}@keyframes in{from{opacity:.5}}}
 </style></head><body>
-<header class="bar"><button class="back hide" id="back" aria-label="뒤로">‹</button><h1 id="ttl">건축구조 핸드북</h1><button class="home" id="home">처음</button></header>
+<header class="bar"><button class="back hide" id="back" aria-label="뒤로">‹</button><h1 id="ttl">건축구조 핸드북</h1><button class="home" id="home">돌아가기</button></header>
 <main id="view"></main>
 <nav class="pager" id="pager" hidden></nav>
 <script src="data.js"></script>
@@ -107,36 +115,34 @@ let fav=ls.get('fav',[]);
 // page meta
 const META={};
 META['cover']={label:'표지'};
-BOOK.filter(p=>p.startsWith('toc')).forEach((p,i)=>META[p]={label:`목차 ${i+1}/12`});
 META['ref-1']={label:'참고문헌'};
 CH.forEach(ch=>{META[ch.gan]={label:`${ch.c}. ${ch.t} (간지)`,ch};ch.secs.forEach(s=>s.pages.forEach((p,i)=>META[p]={label:`${s.n}. ${s.t}`+(s.pages.length>1?` (${i+1}/${s.pages.length})`:''),ch,sec:s}))});
+const LEGAL=`<footer class="legal"><b>개정 2027.01</b> · CJ대한통운 건설부문 기술담당<br>본 자료는 CJ대한통운 건설부문 <b>사내용</b>으로, 임의 배포·복제 및 외부 유출을 금지합니다.</footer>`;
+function toc(){
+  T.textContent='목차';
+  V.innerHTML=`<div class="head"><h2>목차</h2></div><div class="toc">${CH.map(ch=>`<a class="chh" href="#ch${ch.c}"><span class="no">${ch.c}</span>${esc(ch.t)}</a><div class="list">${ch.secs.map(s=>`<a class="row secrow" href="#pg-${s.pages[0]}"><div class="t">${esc(s.n+'. '+s.t)}</div><span class="go">›</span></a>${s.items.map(it=>`<a class="row sub" href="#pg-${it.p}"><div class="t">${esc(it.m+' '+it.t)}</div><span class="go">›</span></a>`).join('')}`).join('')}</div>`).join('')}
+  <a class="chh" href="#pg-ref-1"><span class="no">※</span>참고문헌</a>${LEGAL}`;
+}
 const img=p=>`p/${p}.webp?v=${VER}`;
 const go=h=>{location.hash=h};
 
 function home(){
   T.textContent='건축구조 핸드북';
   const f=fav.filter(p=>META[p]);
-  V.innerHTML=`<section class="hero"><span class="tag">사내용 · CJ대한통운 건설부문 기술담당</span>
-  <h2>현장 관리감독자를 위한<br><em>건축구조 핸드북</em></h2><p>2027.01 · 8개 장 · 기준·공식·검사기준을 현장에서 바로</p>
+  V.innerHTML=`<section class="hero"><div class="top"><span class="co"><img src="cj-mark.png" alt="CJ">CJ대한통운 건설부문 기술담당</span><span class="tag">사내용</span></div>
+  <h2 style="margin-top:14px">현장 관리감독자를 위한<br><em>건축구조 핸드북</em></h2>
+  <label class="kw" for="q">키워드 검색</label>
   <label class="search"><span>⌕</span><input id="q" type="search" placeholder="예: 예열, 동바리, 앙카볼트, 처짐" autocomplete="off" enterkeyhint="search"></label>
   <div class="chips">${['동바리','고력볼트','흙막이','처짐','피복두께','타워크레인'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></section>
   <div id="res"></div><div id="mainlist">
-  <div class="quick"><a href="#pg-cover"><b>▤</b>표지</a><a href="#pg-toc-01"><b>☰</b>목차</a><a href="#hbeam" class="hot"><b>H</b>H형강 검색</a><a href="#pg-ref-1"><b>❐</b>참고문헌</a></div>
+  <div class="quick"><a href="#toc"><b>☰</b>목차</a><a href="#hbeam" class="hot"><b>H</b>H형강 검색</a><a href="#pg-ref-1"><b>❐</b>참고문헌</a></div>
   ${f.length?`<h3 class="sec">즐겨찾기</h3><div class="list">${f.map(p=>`<a class="row" href="#pg-${p}"><div class="t">${esc(META[p].label)}<small>${esc(META[p].ch?META[p].ch.c+'. '+META[p].ch.t:'')}</small></div><span class="go">›</span></a>`).join('')}</div>`:''}
   <h3 class="sec">장 목록</h3><div class="grid">
-  ${CH.map(ch=>`<a class="ch" href="#ch${ch.c}"><span class="no">${ch.c}</span><span><strong>${esc(ch.t)}</strong><small>${ch.secs.length}개 절 · ${ch.pages.length}쪽</small></span></a>`).join('')}</div>
-  <footer>원문: 현장 관리감독자를 위한 건축구조 핸드북(사내용) · 쪽 이미지는 원문 그대로이며, 본문 텍스트는 검색용 자동 추출입니다.<br><button class="btn" id="off" style="margin-top:8px">오프라인 저장 (약 20MB)</button> <span id="offmsg"></span></footer></div>`;
+  ${CH.map(ch=>`<a class="ch" href="#ch${ch.c}"><span class="no">${ch.c}</span><span><strong>${esc(ch.t)}</strong></span></a>`).join('')}</div>
+</div>${LEGAL}`;
   const q=document.getElementById('q');
   q.addEventListener('input',()=>search(q.value));
   V.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{q.value=b.dataset.k;search(q.value)});
-  document.getElementById('off').onclick=offline;
-}
-async function offline(){
-  const m=document.getElementById('offmsg');
-  if(!('caches' in window)){m.textContent='이 브라우저는 오프라인 저장을 지원하지 않아요.';return}
-  try{const c=await caches.open('pages-v1');let n=0;
-    for(const p of BOOK){await c.add(img(p)).catch(()=>{});n++;if(n%10===0)m.textContent=`저장 중… ${n}/${BOOK.length}`}
-    m.textContent='오프라인 저장 완료 ✓'}catch(e){m.textContent='저장에 실패했어요. 다시 시도해 주세요.'}
 }
 function search(k){
   const res=document.getElementById('res'),ml=document.getElementById('mainlist');k=k.trim();
@@ -145,7 +151,7 @@ function search(k){
   const norm=s=>s.toLowerCase().replace(/\s+/g,'');
   const hl=s=>esc(s).replace(new RegExp(k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),x=>`<mark>${x}</mark>`);
   const named=[];CH.forEach(ch=>ch.secs.forEach(s=>{if(norm(s.t).includes(kl))named.push({p:s.pages[0],t:`${s.n}. ${s.t}`,s:`${ch.c}. ${ch.t}`});s.items.forEach(it=>{if(norm(it.t).includes(kl))named.push({p:it.p,t:`${it.m} ${it.t}`,s:`${s.n}. ${s.t}`})})}));
-  const pages=BOOK.filter(p=>!p.startsWith('toc')&&TX[p]&&norm(TX[p]).includes(kl)).map(p=>{const t=TX[p],i=t.toLowerCase().indexOf(k.toLowerCase());return{p,snip:i>=0?t.slice(Math.max(0,i-28),i+52):''}});
+  const pages=BOOK.filter(p=>TX[p]&&norm(TX[p]).includes(kl)).map(p=>{const t=TX[p],i=t.toLowerCase().indexOf(k.toLowerCase());return{p,snip:i>=0?t.slice(Math.max(0,i-28),i+52):''}});
   let h='';
   if(/^h[-\s]?\d/i.test(k))h+=`<div class="list"><a class="row" href="#hbeam" data-pre="${esc(k.replace(/^h[-\s]?/i,''))}"><div class="t">H형강 단면성능표에서 찾기<small>도구</small></div><span class="go">›</span></a></div>`;
   if(named.length)h+=`<h3 class="sec">항목 ${named.length}건</h3><div class="list">${named.slice(0,40).map(x=>`<a class="row" href="#pg-${x.p}"><div class="t">${hl(x.t)}<small>${esc(x.s)}</small></div><span class="go">›</span></a>`).join('')}</div>`;
@@ -155,7 +161,7 @@ function search(k){
 function chapter(c){
   const ch=CH.find(x=>x.c===c);if(!ch)return home();
   T.textContent=`${ch.c}. ${ch.t}`;
-  V.innerHTML=`<div class="head"><b>제${ch.c}장</b><h2>${esc(ch.t)}</h2><small>${ch.secs.length}개 절 · ${ch.pages.length}쪽</small></div>
+  V.innerHTML=`<div class="head"><b>제${ch.c}장</b><h2>${esc(ch.t)}</h2></div>
   <a class="gan" href="#pg-${ch.gan}" aria-label="간지 보기"><img src="${img(ch.gan)}" alt="${ch.c}장 간지" loading="lazy" style="aspect-ratio:1240/1753"></a>
   <div class="list">${ch.secs.map(s=>`<a class="row secrow" href="#pg-${s.pages[0]}"><div class="t">${esc(s.n+'. '+s.t)}<small>${s.pages.length}쪽</small></div><span class="go">›</span></a>${s.items.map(it=>`<a class="row sub" href="#pg-${it.p}"><div class="t">${esc(it.m+' '+it.t)}</div><span class="go">›</span></a>`).join('')}`).join('')}</div>
   ${ch.c===7?`<div class="tools"><a class="btn on" href="#hbeam">H형강 단면성능 검색 도구 ›</a></div>`:''}`;
@@ -195,13 +201,14 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   document.getElementById('back').classList.toggle('hide',!h);PG.hidden=true;
   if(h==='hbeam'){hbeam(pending);pending=''}
+  else if(h==='toc')toc();
   else if(/^ch\d$/.test(h))chapter(+h.slice(2));
   else if(h.startsWith('pg-'))page(h.slice(3));
   else home();
   window.scrollTo(0,0);
 }
 document.getElementById('back').onclick=()=>{const h=location.hash.slice(1),m=h.startsWith('pg-')&&META[h.slice(3)];if(m&&m.ch)go('ch'+m.ch.c);else if(history.length>1)history.back();else go('')};
-document.getElementById('home').onclick=()=>go('');
+document.getElementById('home').onclick=()=>{if(location.hash.slice(1))go('');else route()};
 // swipe & keys on page view
 let sx=0,sy=0;
 document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
