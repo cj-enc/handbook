@@ -1,97 +1,96 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1d2329">
+<meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="구조핸드북">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>건축구조 핸드북</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 현장 관리감독자가 폰으로 빠르게 찾아보는 사내 기술 핸드북 — 차분하고 정확하게
    IDEA: 장(章) 인덱스 탭이 붙은 현장 포켓 매뉴얼
    PICTURE: 첫 화면 자체가 도구 — 검색창과 8개 장 인덱스
-   COLOUR and TYPE: 흰 바탕 / 강재 차콜 #1d2329 / CJ 레드 포인트 #d7262e / Noto Sans KR
+   COLOUR and TYPE: 흰 바탕(원문 쪽과 동일) / 잉크 #1a1a1a / 간지 블루 #3f6489 / 표지 레드 #e60012 / 나눔고딕
    LAYOUT: 상단 고정 바, 본문 최대 980px, 쪽 보기는 하단 고정 이전·다음 */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121518);--ink:light-dark(#1d2329,#e9edf0);--sub:light-dark(#5b666e,#9aa6ae);--line:light-dark(#e2e6e9,#2a3137);--card:light-dark(#f3f5f6,#1a1f23);--acc:#d7262e;--steel:#1d2329}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#ffffff;--ink:#1a1a1a;--sub:#5f6368;--line:#dfe3e6;--card:#f5f7f8;--acc:#e60012;--blue:#3f6489;--steel:#3f6489}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",-apple-system,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nanum Gothic",-apple-system,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}button,input{font:inherit;color:inherit}
-.bar{position:sticky;top:0;z-index:5;background:var(--steel);color:#fff;display:flex;gap:6px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) max(3vw,10px) 8px}
-.bar button{height:44px;border:0;background:transparent;color:#fff;border-radius:10px;cursor:pointer;flex:none}
+.bar{position:sticky;top:0;z-index:5;background:#fff;color:var(--ink);border-bottom:2px solid var(--ink);display:flex;gap:6px;align-items:center;padding:calc(8px + env(safe-area-inset-top)) max(3vw,10px) 8px}
+.bar button{height:44px;border:0;background:transparent;color:var(--ink);border-radius:10px;cursor:pointer;flex:none}
 .bar .back{width:44px;font-size:26px;line-height:1}
 .bar .back.hide{visibility:hidden}
-.bar h1{font-size:16px;font-weight:700;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar .home{padding:0 14px;border:1px solid #ffffff40;border-radius:22px;font-size:14px}
+.bar h1{font-size:16px;font-weight:800;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .home{padding:0 14px;border:1px solid var(--line);border-radius:22px;font-size:14px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 main{max-width:980px;margin:0 auto;padding:18px max(4vw,14px) calc(70px + env(safe-area-inset-bottom))}
-.hero{background:var(--steel);color:#fff;margin:-18px calc(-1*max(4vw,14px)) 22px;padding:20px max(4vw,14px) 24px}
+.hero{background:#fff;color:var(--ink);margin:-18px calc(-1*max(4vw,14px)) 18px;padding:18px max(4vw,14px) 22px;border-bottom:1px solid var(--line)}
 .hero .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.hero .co{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#fff}
+.hero .co{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink)}
 .hero .co img{height:26px;width:auto;flex:none}
-.hero .tag{flex:none;border:1px solid #ffffff66;font-size:12px;padding:2px 9px;border-radius:4px;color:#e2e6e9}
-.hero .kw{display:block;font-size:14px;font-weight:700;color:#fff;margin:18px 0 8px}
-.toc .chh{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font-size:18px;font-weight:900}
+.hero .tag{flex:none;border:1px solid var(--ink);font-size:12px;padding:2px 9px;border-radius:2px;color:var(--ink)}
+.hero .kw{display:block;font-size:14px;font-weight:800;color:var(--ink);margin:18px 0 8px}
+.toc .chh{display:flex;align-items:center;gap:12px;margin:22px 0 6px;font-size:18px;font-weight:800}
 .toc .chh .no{width:34px;height:34px;border-radius:8px;background:var(--steel);color:#fff;text-align:center;line-height:34px;font-size:17px;flex:none}
 .legal{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;color:var(--sub);font-size:12px;line-height:1.75}
 .legal b{color:var(--ink)}
-.hero h2{font-size:clamp(30px,6.5vw,46px);line-height:1.08;margin:8px 0 4px;font-weight:900;letter-spacing:-.5px}
-.hero h2 em{font-style:normal;color:#ff5a61}
+.hero h2{font-size:clamp(20px,4.6vw,26px);line-height:1.3;margin:8px 0 4px;font-weight:700;letter-spacing:-.3px}
+.hero h2 em{display:block;font-size:clamp(34px,8.5vw,52px);font-weight:800;line-height:1.15;margin-top:2px}
+.hero h2 em{font-style:normal;color:var(--acc)}
 .hero p{margin:0 0 16px;color:#c7cfd5;font-size:14px}
-.search{display:flex;align-items:center;background:#fff;border-radius:12px;padding:0 14px;height:52px;color:#1d2329}
-.search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;height:100%;color:#1d2329}
+.search{display:flex;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:0 14px;height:52px;color:#1d2329}
+.search input{flex:1;border:0;outline:0;background:transparent;font-size:16px;height:100%;color:var(--ink)}
 .search span{color:#8a959c;margin-right:8px;font-size:18px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chips button{border:1px solid #ffffff45;background:transparent;color:#fff;border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer}
-.quick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:8px}
-.quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;border:1px solid var(--line);border-radius:12px;font-size:13px;text-align:center;padding:6px;background:var(--card)}
-.quick a b{font-size:18px;line-height:1}
-.quick a.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:5px 12px;font-size:13px;cursor:pointer}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.quick a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border:1px solid var(--line);border-radius:12px;font-size:15px;font-weight:800;text-align:center;padding:6px;background:#fff}
+.quick a b{font-size:16px;line-height:1;color:var(--blue)}
 h3.sec{font-size:13px;color:var(--sub);font-weight:500;margin:24px 0 8px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.ch{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:72px}
-.ch .no{flex:none;width:44px;height:44px;border-radius:10px;background:var(--steel);color:#fff;font:900 22px/44px "Noto Sans KR",sans-serif;text-align:center}
-.ch strong{display:block;font-size:17px;line-height:1.3}.ch small{color:var(--sub);font-size:13px}
+.ch{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;min-height:72px}
+.ch .no{flex:none;width:44px;height:44px;border-radius:10px;background:var(--blue);color:#fff;font:800 22px/44px "Nanum Gothic",sans-serif;text-align:center}
+.ch strong{display:block;font-size:17px;line-height:1.3;font-weight:800}.ch small{color:var(--sub);font-size:13px}
 .list{border-top:1px solid var(--line)}
 .row{display:flex;align-items:center;gap:12px;padding:13px 4px;border-bottom:1px solid var(--line);min-height:54px}
 .row .t{flex:1}.row .t small{display:block;color:var(--sub);font-size:13px;line-height:1.5}
 .row .go{color:var(--sub);flex:none;font-size:20px}
 .row.sub{padding-left:22px;min-height:46px;font-size:15px}
-.row.secrow .t{font-weight:700}
-.row mark{background:#ffe08a;color:#1d2329;border-radius:2px}
-.head{margin:4px 0 14px}.head b{color:var(--acc);font-size:14px}.head h2{font-size:clamp(24px,5vw,34px);line-height:1.18;margin:2px 0 4px}
+.row.secrow .t{font-weight:800}
+.row mark{background:#ffe08a;color:var(--ink);border-radius:2px}
+.head{margin:4px 0 14px}.head b{color:var(--blue);font-size:14px}.head h2{font-size:clamp(24px,5vw,34px);line-height:1.18;margin:2px 0 4px}
 .head small{color:var(--sub)}
 .gan{display:block;max-width:300px;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .gan img{display:block;width:100%}
 .pgwrap{max-width:900px;margin:0 auto}
-.page{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden;box-shadow:0 2px 10px #0000000f}
+.page{background:#fff;overflow:hidden}
 .page img{display:block;width:100%;height:auto;aspect-ratio:1240/1753;background:#fff}
 .crumb{font-size:13px;color:var(--sub);margin:0 0 10px;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
-.crumb a{color:var(--acc);font-weight:700}
+.crumb a{color:var(--blue);font-weight:800}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 14px;border:1px solid var(--line);background:var(--card);border-radius:20px;font-size:14px;cursor:pointer}
 .btn.on{background:var(--acc);border-color:var(--acc);color:#fff}
 details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;background:var(--card)}
 summary{cursor:pointer;font-weight:500;font-size:14px}
 details p{white-space:pre-wrap;font-size:13px;line-height:1.7;margin:10px 0 0;color:var(--sub)}
-.pager{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--steel);color:#fff;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:6px max(3vw,10px) calc(6px + env(safe-area-inset-bottom))}
+.pager{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#fff;color:var(--ink);border-top:1px solid var(--line);box-shadow:0 -2px 10px #0000000d;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:6px max(3vw,10px) calc(6px + env(safe-area-inset-bottom))}
 .pager a,.pager span.x{display:flex;align-items:center;min-height:48px;padding:0 10px;border-radius:10px;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .pager a.n{justify-content:flex-end}
-.pager .pos{font-size:13px;color:#c7cfd5;text-align:center}
+.pager .pos{font-size:13px;color:var(--sub);text-align:center}
 .scroll{overflow:auto;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 th{position:sticky;top:0;background:var(--card);font-weight:500;font-size:13px;color:var(--sub);z-index:1}
 th:first-child,td:first-child{text-align:left;font-weight:700;position:sticky;left:0;background:var(--bg)}
 th:first-child{background:var(--card);z-index:2}
-tr.hit td{background:light-dark(#fff3d6,#3a3220)}
+tr.hit td{background:#fff3d6}
 .note{font-size:13px;color:var(--sub);margin:8px 0 12px}
 .field{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 14px;height:48px;margin-bottom:10px;background:var(--bg)}
 .field input{flex:1;border:0;outline:0;background:transparent;font-size:16px;height:100%}
@@ -135,7 +134,7 @@ function home(){
   <label class="search"><span>⌕</span><input id="q" type="search" placeholder="예: 예열, 동바리, 앙카볼트, 처짐" autocomplete="off" enterkeyhint="search"></label>
   <div class="chips">${['동바리','고력볼트','흙막이','처짐','피복두께','타워크레인'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></section>
   <div id="res"></div><div id="mainlist">
-  <div class="quick"><a href="#toc"><b>☰</b>목차</a><a href="#hbeam" class="hot"><b>H</b>H형강 검색</a><a href="#pg-ref-1"><b>❐</b>참고문헌</a></div>
+  <div class="quick"><a href="#toc"><b>☰</b>목차</a><a href="#pg-ref-1"><b>❐</b>참고문헌</a></div>
   ${f.length?`<h3 class="sec">즐겨찾기</h3><div class="list">${f.map(p=>`<a class="row" href="#pg-${p}"><div class="t">${esc(META[p].label)}<small>${esc(META[p].ch?META[p].ch.c+'. '+META[p].ch.t:'')}</small></div><span class="go">›</span></a>`).join('')}</div>`:''}
   <h3 class="sec">장 목록</h3><div class="grid">
   ${CH.map(ch=>`<a class="ch" href="#ch${ch.c}"><span class="no">${ch.c}</span><span><strong>${esc(ch.t)}</strong></span></a>`).join('')}</div>
@@ -153,7 +152,6 @@ function search(k){
   const named=[];CH.forEach(ch=>ch.secs.forEach(s=>{if(norm(s.t).includes(kl))named.push({p:s.pages[0],t:`${s.n}. ${s.t}`,s:`${ch.c}. ${ch.t}`});s.items.forEach(it=>{if(norm(it.t).includes(kl))named.push({p:it.p,t:`${it.m} ${it.t}`,s:`${s.n}. ${s.t}`})})}));
   const pages=BOOK.filter(p=>TX[p]&&norm(TX[p]).includes(kl)).map(p=>{const t=TX[p],i=t.toLowerCase().indexOf(k.toLowerCase());return{p,snip:i>=0?t.slice(Math.max(0,i-28),i+52):''}});
   let h='';
-  if(/^h[-\s]?\d/i.test(k))h+=`<div class="list"><a class="row" href="#hbeam" data-pre="${esc(k.replace(/^h[-\s]?/i,''))}"><div class="t">H형강 단면성능표에서 찾기<small>도구</small></div><span class="go">›</span></a></div>`;
   if(named.length)h+=`<h3 class="sec">항목 ${named.length}건</h3><div class="list">${named.slice(0,40).map(x=>`<a class="row" href="#pg-${x.p}"><div class="t">${hl(x.t)}<small>${esc(x.s)}</small></div><span class="go">›</span></a>`).join('')}</div>`;
   if(pages.length)h+=`<h3 class="sec">본문 ${pages.length}쪽</h3><div class="list">${pages.slice(0,60).map(x=>`<a class="row" href="#pg-${x.p}"><div class="t">${esc(META[x.p].label)}<small>${x.snip?'…'+hl(x.snip)+'…':''}</small></div><span class="go">›</span></a>`).join('')}</div>`;
   res.innerHTML=h||`<p class="empty">"${esc(k)}"에 해당하는 내용이 없어요. 띄어쓰기 없이 핵심 단어로 찾아보세요.</p>`;
@@ -164,7 +162,7 @@ function chapter(c){
   V.innerHTML=`<div class="head"><b>제${ch.c}장</b><h2>${esc(ch.t)}</h2></div>
   <a class="gan" href="#pg-${ch.gan}" aria-label="간지 보기"><img src="${img(ch.gan)}" alt="${ch.c}장 간지" loading="lazy" style="aspect-ratio:1240/1753"></a>
   <div class="list">${ch.secs.map(s=>`<a class="row secrow" href="#pg-${s.pages[0]}"><div class="t">${esc(s.n+'. '+s.t)}<small>${s.pages.length}쪽</small></div><span class="go">›</span></a>${s.items.map(it=>`<a class="row sub" href="#pg-${it.p}"><div class="t">${esc(it.m+' '+it.t)}</div><span class="go">›</span></a>`).join('')}`).join('')}</div>
-  ${ch.c===7?`<div class="tools"><a class="btn on" href="#hbeam">H형강 단면성능 검색 도구 ›</a></div>`:''}`;
+`;
 }
 function page(p){
   const k=BOOK.indexOf(p);if(k<0)return home();
@@ -174,7 +172,7 @@ function page(p){
   V.innerHTML=`<div class="pgwrap"><div class="crumb">${m.ch?`<a href="#ch${m.ch.c}">${m.ch.c}. ${esc(m.ch.t)}</a>`:''}<span>${esc(m.label)}</span></div>
   ${items.length?`<div class="crumb">${items.map(it=>`<span>${esc(it.m+' '+it.t)}</span>`).join('')}</div>`:''}
   <div class="page"><img src="${img(p)}" alt="${esc(m.label)}" decoding="async"></div>
-  <div class="tools"><button class="btn${on?' on':''}" id="fv">${on?'★ 즐겨찾기됨':'☆ 즐겨찾기'}</button><a class="btn" href="${img(p)}" target="_blank" rel="noopener">크게 보기</a>${p==='c7-02'||p==='c7-03'?'<a class="btn on" href="#hbeam">H형강 검색 도구</a>':''}</div>
+  <div class="tools"><button class="btn${on?' on':''}" id="fv">${on?'★ 즐겨찾기됨':'☆ 즐겨찾기'}</button><a class="btn" href="${img(p)}" target="_blank" rel="noopener">크게 보기</a></div>
   ${TX[p]?`<details><summary>본문 텍스트 (검색용 자동 추출)</summary><p>${esc(TX[p])}</p></details>`:''}</div>`;
   PG.hidden=false;
   PG.innerHTML=`${pv?`<a href="#pg-${pv}" aria-label="이전 쪽">‹ ${esc(META[pv].label)}</a>`:'<span class="x"></span>'}<span class="pos">${k+1} / ${BOOK.length}</span>${nx?`<a class="n" href="#pg-${nx}" aria-label="다음 쪽">${esc(META[nx].label)} ›</a>`:'<span class="x"></span>'}`;
@@ -200,8 +198,7 @@ function hbeam(pre){
 function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   document.getElementById('back').classList.toggle('hide',!h);PG.hidden=true;
-  if(h==='hbeam'){hbeam(pending);pending=''}
-  else if(h==='toc')toc();
+  if(h==='toc')toc();
   else if(/^ch\d$/.test(h))chapter(+h.slice(2));
   else if(h.startsWith('pg-'))page(h.slice(3));
   else home();
